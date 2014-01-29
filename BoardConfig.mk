@@ -3,47 +3,44 @@
 # Product-specific compile-time definitions.
 #
 
-ifeq ($(TARGET_ARCH),)
-TARGET_ARCH := arm
-endif
-
-ifeq ($(USES_KERNEL64),true)
-$(warning Compiling with experimental 64-bit kernel)
-TARGET_KERNEL_ARCH := arm64
-TARGET_KERNEL_HEADER_ARCH := arm
-TARGET_KERNEL_CROSS_COMPILE_PREFIX := aarch64-linux-android-
-TARGET_KERNEL_DLKM_DISABLE := true
-TARGET_USES_UNCOMPRESSED_KERNEL := true
-endif
-
 BOARD_USES_GENERIC_AUDIO := true
 USE_CAMERA_STUB := true
 
-TARGET_USES_AOSP := false
-# Compile with msm kernel
-TARGET_COMPILE_WITH_MSM_KERNEL := true
-TARGET_HAS_QC_KERNEL_SOURCE := true
-
 -include $(QCPATH)/common/plutonium/BoardConfigVendor.mk
+
+# bring-up overrides
+BOARD_USES_GENERIC_AUDIO := true
+USE_CAMERA_STUB := true
+WITH_DEXPREOPT := true
+
+#TARGET_USES_AOSP := false
+# Compile with msm kernel
+# TARGET_COMPILE_WITH_MSM_KERNEL := true
+# TARGET_HAS_QC_KERNEL_SOURCE := true
 
 #TODO: Fix-me: Setting TARGET_HAVE_HDMI_OUT to false
 # to get rid of compilation error.
 TARGET_HAVE_HDMI_OUT := false
 TARGET_USES_OVERLAY := true
-NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
-TARGET_NO_BOOTLOADER := false
+#NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
+TARGET_NO_BOOTLOADER := true
 TARGET_NO_KERNEL := false
 TARGET_NO_RADIOIMAGE := true
 TARGET_NO_RPC := true
 
-TARGET_GLOBAL_CFLAGS += -mfpu=neon -mfloat-abi=softfp
-TARGET_GLOBAL_CPPFLAGS += -mfpu=neon -mfloat-abi=softfp
-TARGET_CPU_ABI  := armeabi-v7a
-TARGET_CPU_ABI2 := armeabi
-TARGET_ARCH_VARIANT := armv7-a-neon
-TARGET_CPU_VARIANT := krait
+$(warning Compiling with experimental full 64-bit Android)
+TARGET_ARCH := aarch64
+TARGET_CPU_ABI  := aarch64-v8a
+TARGET_ARCH_VARIANT := armv8-a
+TARGET_CPU_VARIANT := generic
 TARGET_CPU_SMP := true
 ARCH_ARM_HAVE_TLS_REGISTER := true
+$(warning Compiling with experimental 64-bit kernel)
+TARGET_KERNEL_ARCH := arm64
+TARGET_KERNEL_CROSS_COMPILE_PREFIX := aarch64-linux-android-
+TARGET_USES_UNCOMPRESSED_KERNEL := true
+#TARGET_KERNEL_HEADER_ARCH := arm64
+TARGET_KERNEL_DLKM_DISABLE := true
 
 TARGET_HARDWARE_3D := false
 TARGET_BOARD_PLATFORM := plutonium
@@ -85,9 +82,8 @@ BOARD_PERSISTIMAGE_PARTITION_SIZE := 5242880
 BOARD_TOMBSTONESIMAGE_PARTITION_SIZE := 73400320
 BOARD_FLASH_BLOCK_SIZE := 131072 # (BOARD_KERNEL_PAGESIZE * 64)
 
-
 # Add NON-HLOS files for ota upgrade
-ADD_RADIO_FILES ?= true
+ADD_RADIO_FILES ?= false
 
 # Added to indicate that protobuf-c is supported in this build
 PROTOBUF_SUPPORTED := true
