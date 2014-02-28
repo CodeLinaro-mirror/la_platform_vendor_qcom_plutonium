@@ -119,3 +119,5 @@ av.offload.enable=true
 ro.config.low_ram=true
 ro.kernel.qemu=1
 ro.sf.lcd_density=240
+#Set composition for USB
+persist.sys.usb.config=diag,adb
