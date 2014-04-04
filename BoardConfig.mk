@@ -10,7 +10,7 @@ TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_HEADER_ARCH := arm
 TARGET_KERNEL_CROSS_COMPILE_PREFIX := aarch64-linux-android-
 TARGET_KERNEL_DLKM_DISABLE := true
-TARGET_KERNEL_DLKM_OVERRIDE := msm_watchdog_test_module.ko msm_ion_test_mod.ko
+TARGET_KERNEL_DLKM_OVERRIDE := msm_watchdog_test_module.ko msm_ion_test_mod.ko  ipa_test_module.ko
 TARGET_USES_UNCOMPRESSED_KERNEL := true
 
 BOARD_USES_GENERIC_AUDIO := true
