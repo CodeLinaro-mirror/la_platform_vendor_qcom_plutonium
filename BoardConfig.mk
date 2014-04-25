@@ -18,6 +18,8 @@ WITH_DEXPREOPT := true
 # TARGET_COMPILE_WITH_MSM_KERNEL := true
 # TARGET_HAS_QC_KERNEL_SOURCE := true
 
+-include $(QCPATH)/common/msm8994/BoardConfigVendor.mk
+
 #TODO: Fix-me: Setting TARGET_HAVE_HDMI_OUT to false
 # to get rid of compilation error.
 TARGET_HAVE_HDMI_OUT := false
@@ -43,7 +45,7 @@ TARGET_KERNEL_DLKM_DISABLE := true
 TARGET_KERNEL_DLKM_OVERRIDE := msm_watchdog_test_module.ko msm_ion_test_mod.ko msm_ocmem_test_module.ko ipa_test_module.ko
 
 TARGET_HARDWARE_3D := false
-TARGET_BOARD_PLATFORM := plutonium
+TARGET_BOARD_PLATFORM := msm8994
 TARGET_BOOTLOADER_BOARD_NAME := PLUTONIUM
 
 BOARD_KERNEL_BASE        := 0x00000000

@@ -1,5 +1,5 @@
 #
-# system.prop for plutonium
+# system.prop for msm8994
 #
 
 rild.libpath=/vendor/lib/libril-qc-qmi-1.so
