@@ -2,8 +2,8 @@ TARGET_USES_QCOM_BSP := true
 
 $(call inherit-product, device/qcom/common/common.mk)
 
-PRODUCT_NAME := plutonium
-PRODUCT_DEVICE := plutonium
+PRODUCT_NAME := msm8994
+PRODUCT_DEVICE := msm8994
 
 PRODUCT_BOOT_JARS += qcmediaplayer:WfdCommon:oem-services:qcom.fmradio:org.codeaurora.Performance
 
@@ -12,7 +12,7 @@ PRODUCT_PACKAGES += \
     libqcomvoiceprocessing \
     libqcompostprocbundle
 
-# Feature definition files for plutonium
+# Feature definition files for msm8994
 PRODUCT_COPY_FILES += \
     system/bluetooth/data/main.le.conf:system/etc/bluetooth/main.conf \
     frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:system/etc/permissions/android.hardware.sensor.accelerometer.xml \
@@ -45,4 +45,4 @@ PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     persist.sys.whitelist=/system/etc/whitelist_appops.xml
 
 PRODUCT_COPY_FILES += \
-    device/qcom/plutonium/whitelist_appops.xml:system/etc/whitelist_appops.xml
+    device/qcom/msm8994/whitelist_appops.xml:system/etc/whitelist_appops.xml
