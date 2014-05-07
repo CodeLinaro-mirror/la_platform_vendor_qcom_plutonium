@@ -42,7 +42,7 @@ TARGET_KERNEL_CROSS_COMPILE_PREFIX := aarch64-linux-android-
 TARGET_USES_UNCOMPRESSED_KERNEL := true
 #TARGET_KERNEL_HEADER_ARCH := arm64
 TARGET_KERNEL_DLKM_DISABLE := true
-TARGET_KERNEL_DLKM_OVERRIDE := msm_watchdog_test_module.ko msm_ion_test_mod.ko msm_ocmem_test_module.ko ipa_test_module.ko
+TARGET_KERNEL_DLKM_OVERRIDE := msm_watchdog_test_module.ko msm_ion_test_mod.ko msm_ocmem_test_module.ko ipa_test_module.ko the_memory_prof_module.ko
 
 TARGET_HARDWARE_3D := false
 TARGET_BOARD_PLATFORM := msm8994
