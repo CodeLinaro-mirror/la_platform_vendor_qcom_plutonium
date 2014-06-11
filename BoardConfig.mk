@@ -12,6 +12,8 @@ TARGET_KERNEL_CROSS_COMPILE_PREFIX := aarch64-linux-android-
 TARGET_KERNEL_DLKM_DISABLE := true
 TARGET_KERNEL_DLKM_OVERRIDE := msm_watchdog_test_module.ko msm_ion_test_mod.ko \
                                ipa_test_module.ko qca_cld_wlan.ko
+TARGET_KERNEL_DLKM_OVERRIDE := msm_watchdog_test_module.ko msm_ion_test_mod.ko msm_iommu_test_mod.ko ipa_test_module.ko msm_ocmem_test_mod.ko hrtimer_test_module.ko the_memory_prof_module.ko
+
 TARGET_USES_UNCOMPRESSED_KERNEL := true
 
 BOARD_USES_GENERIC_AUDIO := true
