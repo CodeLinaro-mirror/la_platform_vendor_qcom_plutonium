@@ -15,7 +15,7 @@ TARGET_KERNEL_DLKM_OVERRIDE := msm_watchdog_test_module.ko msm_ion_test_mod.ko \
 TARGET_USES_UNCOMPRESSED_KERNEL := true
 
 BOARD_USES_GENERIC_AUDIO := true
-USE_CAMERA_STUB := true
+USE_CAMERA_STUB := false
 
 TARGET_USES_AOSP := false
 # Compile with msm kernel
