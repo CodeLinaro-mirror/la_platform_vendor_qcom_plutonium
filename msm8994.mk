@@ -1,5 +1,16 @@
 TARGET_USES_QCOM_BSP := true
 
+ifeq ($(TARGET_USES_QCOM_BSP), true)
+# Add QC Video Enhancements flag
+TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
+endif #TARGET_USES_QCOM_BSP
+
+# media_profiles and media_codecs xmls
+ifeq ($(TARGET_ENABLE_QC_AV_ENHANCEMENTS), true)
+PRODUCT_COPY_FILES += device/qcom/msm8994/media_profiles.xml:system/etc/media_profiles.xml \
+                      device/qcom/msm8994/media_codecs.xml:system/etc/media_codecs.xml
+endif  #TARGET_ENABLE_QC_AV_ENHANCEMENTS
+
 $(call inherit-product, device/qcom/common/common.mk)
 
 PRODUCT_NAME := msm8994
