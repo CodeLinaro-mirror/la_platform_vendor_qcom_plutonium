@@ -126,6 +126,9 @@ audio.offload.buffer.size.kbytes=32
 #Enable offload audio video playback by default
 av.offload.enable=true
 
+#Enable multiple offload sessions by default
+audio.offload.multiple.enabled=true
+
 #enable voice path for PCM VoIP by default
 use.voice.path.for.pcm.voip=true
 
