@@ -126,5 +126,9 @@ PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     persist.sys.whitelist=/system/etc/whitelist_appops.xml
 
+# MSM IRQ Balancer configuration file
+PRODUCT_COPY_FILES += \
+    device/qcom/msm8994/msm_irqbalance.conf:system/vendor/etc/msm_irqbalance.conf
+
 PRODUCT_COPY_FILES += \
     device/qcom/msm8994/whitelist_appops.xml:system/etc/whitelist_appops.xml
