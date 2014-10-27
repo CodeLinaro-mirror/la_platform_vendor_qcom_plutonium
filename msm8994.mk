@@ -37,8 +37,6 @@ PRODUCT_BOOT_JARS += qcmediaplayer \
 PRODUCT_BOOT_JARS += WfdCommon
 PRODUCT_BOOT_JARS += extendedmediaextractor
 PRODUCT_BOOT_JARS += org.codeaurora.Performance
-PRODUCT_BOOT_JARS += security-bridge
-PRODUCT_BOOT_JARS += qsb-port
 PRODUCT_BOOT_JARS += oem-services
 PRODUCT_BOOT_JARS += vcard
 
