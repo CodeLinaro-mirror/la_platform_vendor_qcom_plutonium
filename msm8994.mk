@@ -39,6 +39,7 @@ PRODUCT_BOOT_JARS += extendedmediaextractor
 PRODUCT_BOOT_JARS += org.codeaurora.Performance
 PRODUCT_BOOT_JARS += oem-services
 PRODUCT_BOOT_JARS += vcard
+PRODUCT_BOOT_JARS += tcmiface
 
 # default is nosdcard, S/W button enabled in resource
 PRODUCT_CHARACTERISTICS := nosdcard
