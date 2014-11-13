@@ -41,6 +41,7 @@ PRODUCT_BOOT_JARS += security-bridge
 PRODUCT_BOOT_JARS += qsb-port
 PRODUCT_BOOT_JARS += oem-services
 PRODUCT_BOOT_JARS += vcard
+PRODUCT_BOOT_JARS += tcmiface
 
 # default is nosdcard, S/W button enabled in resource
 PRODUCT_CHARACTERISTICS := nosdcard
@@ -131,6 +132,8 @@ ifeq ($(NFC_D), true)
         SmartcardService \
         org.simalliance.openmobileapi \
         org.simalliance.openmobileapi.xml \
+        com.vzw.nfc\
+        com.vzw.nfc.xml\
         libassd
 else
     PRODUCT_PACKAGES += \
