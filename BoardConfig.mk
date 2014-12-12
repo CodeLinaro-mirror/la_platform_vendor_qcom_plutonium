@@ -85,8 +85,8 @@ BOARD_QTI_CAMERA_32BIT_ONLY := true
 # Added to indicate that protobuf-c is supported in this build
 PROTOBUF_SUPPORTED := true
 
-#Enable HW based full disk encryption
-TARGET_HW_DISK_ENCRYPTION := true
+#Disable HW based full disk encryption
+TARGET_HW_DISK_ENCRYPTION := false
 
 # Enable dex pre-opt to speed up initial boot
 ifneq ($(TARGET_USES_AOSP),true)
