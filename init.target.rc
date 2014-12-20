@@ -266,3 +266,4 @@ service energy-awareness /system/bin/energy-awareness
     class main
     user root
     group system
+    oneshot
