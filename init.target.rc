@@ -63,6 +63,7 @@ on boot
     start rmt_storage
     start rfs_access
     write /sys/bus/i2c/devices/2-0020/input/input0/update_fw 1
+    write /proc/sys/kernel/sched_boost 1
 
 #start camera server as daemon
 service qcamerasvr /system/bin/mm-qcamera-daemon
