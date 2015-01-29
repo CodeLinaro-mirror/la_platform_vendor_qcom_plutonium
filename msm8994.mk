@@ -11,6 +11,8 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8994/overlay
+
 ifneq ($(TARGET_USES_AOSP),true)
 TARGET_USES_QCA_NFC := true
 TARGET_USES_QCOM_BSP := true
@@ -77,6 +79,10 @@ PRODUCT_COPY_FILES += \
     device/qcom/msm8994/WCNSS_qcom_cfg.ini:system/etc/wifi/WCNSS_qcom_cfg.ini \
     device/qcom/msm8994/WCNSS_qcom_wlan_nv.bin:system/etc/wifi/WCNSS_qcom_wlan_nv.bin
 
+#FEATURE_OPENGLES_EXTENSION_PACK support string config file
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.opengles.aep.xml:system/etc/permissions/android.hardware.opengles.aep.xml
+
 PRODUCT_PACKAGES += \
     wpa_supplicant \
     wpa_supplicant_overlay.conf \
@@ -97,7 +103,9 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.sensor.proximity.xml:system/etc/permissions/android.hardware.sensor.proximity.xml \
     frameworks/native/data/etc/android.hardware.sensor.barometer.xml:system/etc/permissions/android.hardware.sensor.barometer.xml \
     frameworks/native/data/etc/android.hardware.sensor.stepcounter.xml:system/etc/permissions/android.hardware.sensor.stepcounter.xml \
-    frameworks/native/data/etc/android.hardware.sensor.stepdetector.xml:system/etc/permissions/android.hardware.sensor.stepdetector.xml
+    frameworks/native/data/etc/android.hardware.sensor.stepdetector.xml:system/etc/permissions/android.hardware.sensor.stepdetector.xml \
+    frameworks/native/data/etc/android.hardware.sensor.ambient_temperature.xml:system/etc/permissions/android.hardware.sensor.ambient_temperature.xml \
+    frameworks/native/data/etc/android.hardware.sensor.relative_humidity.xml:system/etc/permissions/android.hardware.sensor.relative_humidity.xml
 
 #ANT+ stack
 PRODUCT_PACKAGES += \
@@ -126,6 +134,8 @@ ifeq ($(NFC_D), true)
         SmartcardService \
         org.simalliance.openmobileapi \
         org.simalliance.openmobileapi.xml \
+        com.vzw.nfc\
+        com.vzw.nfc.xml\
         libassd
 else
     PRODUCT_PACKAGES += \
@@ -153,3 +163,4 @@ endif # TARGET_USES_QCA_NFC
 
 PRODUCT_SUPPORTS_VERITY := true
 PRODUCT_SYSTEM_VERITY_PARTITION := /dev/block/bootdevice/by-name/system
+PRODUCT_AAPT_CONFIG += xlarge large

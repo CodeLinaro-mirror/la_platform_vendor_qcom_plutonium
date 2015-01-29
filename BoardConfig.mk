@@ -46,6 +46,7 @@ BOARD_FLASH_BLOCK_SIZE := 131072 # (BOARD_KERNEL_PAGESIZE * 64)
 
 TARGET_USES_ION := true
 TARGET_USES_NEW_ION_API :=true
+TARGET_USES_OVERLAY := true
 
 BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0 androidboot.hardware=qcom user_debug=31 msm_rtb.filter=0x37 ehci-hcd.park=3 lpm_levels.sleep_disabled=1 boot_cpus=0-3 earlyprintk=msm_hsl_uart,0xf991e000 androidboot.selinux=permissive
 
@@ -77,6 +78,11 @@ TARGET_LDPRELOAD := libNimsWrap.so
 ADD_RADIO_FILES := true
 TARGET_RECOVERY_UPDATER_LIBS := librecovery_updater_msm
 
+#Peripheral manager is enabled on this target
+#This flag means that peripheral manager is enabled
+#is controlling the power on/off on certain peripherals.
+TARGET_PER_MGR_ENABLED := true
+
 # Force camera module to be compiled only in 32-bit mode on 64-bit systems
 # Once camera module can run in the native mode of the system (either
 # 32-bit or 64-bit), the following line should be deleted
@@ -86,7 +92,7 @@ BOARD_QTI_CAMERA_32BIT_ONLY := true
 PROTOBUF_SUPPORTED := true
 
 #Enable HW based full disk encryption
-#TARGET_HW_DISK_ENCRYPTION := true
+TARGET_HW_DISK_ENCRYPTION := false
 
 # Enable dex pre-opt to speed up initial boot
 ifneq ($(TARGET_USES_AOSP),true)
