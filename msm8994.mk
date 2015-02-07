@@ -37,7 +37,7 @@ PRODUCT_BOOT_JARS += qcmediaplayer
 PRODUCT_BOOT_JARS += org.codeaurora.Performance
 PRODUCT_BOOT_JARS += vcard
 PRODUCT_BOOT_JARS += tcmiface
-ifeq ($(BOARD_USES_QCOM_HARDWARE),true)
+ifneq ($(strip $(QCPATH)),)
 PRODUCT_BOOT_JARS += qcom.fmradio
 PRODUCT_BOOT_JARS += WfdCommon
 PRODUCT_BOOT_JARS += extendedmediaextractor
