@@ -58,6 +58,7 @@ on post-fs-data
     mkdir /persist/data/sfs 0700 system system
     mkdir /persist/data/tz 0700 system system
     mkdir /data/usf 0700 system system
+    mkdir /data/misc/dts 0770 media audio
 
 on boot
     start rmt_storage
@@ -277,5 +278,11 @@ service seald /system/bin/seald
 service energy-awareness /system/bin/energy-awareness
     class main
     user root
+    group system
+    oneshot
+
+service dts_configurator /system/bin/dts_configurator
+    class main
+    user system
     group system
     oneshot
