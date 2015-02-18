@@ -195,7 +195,7 @@ service usf_hovering /system/bin/usf_hovering
 
 service usf_proximity /system/bin/usf_proximity
     user system
-    group system inet
+    group system inet audio
     disabled
 
 service usf_pairing /system/bin/usf_pairing
