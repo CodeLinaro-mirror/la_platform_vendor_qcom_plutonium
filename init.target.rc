@@ -58,11 +58,13 @@ on post-fs-data
     mkdir /persist/data/sfs 0700 system system
     mkdir /persist/data/tz 0700 system system
     mkdir /data/usf 0700 system system
+    mkdir /data/misc/dts 0770 media audio
 
 on boot
     start rmt_storage
     start rfs_access
     write /sys/bus/i2c/devices/2-0020/input/input0/update_fw 1
+    write /proc/sys/kernel/sched_boost 1
 
 #start camera server as daemon
 service qcamerasvr /system/bin/mm-qcamera-daemon
@@ -193,7 +195,7 @@ service usf_hovering /system/bin/usf_hovering
 
 service usf_proximity /system/bin/usf_proximity
     user system
-    group system inet
+    group system inet audio
     disabled
 
 service usf_pairing /system/bin/usf_pairing
@@ -276,5 +278,11 @@ service seald /system/bin/seald
 service energy-awareness /system/bin/energy-awareness
     class main
     user root
+    group system
+    oneshot
+
+service dts_configurator /system/bin/dts_configurator
+    class main
+    user system
     group system
     oneshot
