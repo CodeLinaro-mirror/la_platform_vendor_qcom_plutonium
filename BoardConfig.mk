@@ -81,6 +81,9 @@ TARGET_LDPRELOAD := libNimsWrap.so
 ADD_RADIO_FILES := true
 TARGET_RECOVERY_UPDATER_LIBS := librecovery_updater_msm
 
+# Add support for AR8151 ALX ethernet driver
+BOARD_HAS_ATH_ETH_ALX := true
+
 # Force camera module to be compiled only in 32-bit mode on 64-bit systems
 # Once camera module can run in the native mode of the system (either
 # 32-bit or 64-bit), the following line should be deleted
