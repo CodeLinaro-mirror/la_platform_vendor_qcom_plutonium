@@ -146,10 +146,10 @@ audio.offload.gapless.enabled=true
 audio.offload.buffer.size.kb=32
 
 #Enable offload audio video playback by default
-av.offload.enable=true
+av.offload.enable=false
 
 #Disable 16 bit PCM offload by default
-audio.offload.pcm.16bit.enable=false
+audio.offload.pcm.16bit.enable=true
 
 #Enable 24 bit PCM offload by default
 audio.offload.pcm.24bit.enable=true
