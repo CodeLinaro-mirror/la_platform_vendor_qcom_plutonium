@@ -21,6 +21,9 @@ TARGET_2ND_CPU_VARIANT := cortex-a53
 else
 TARGET_2ND_CPU_VARIANT := cortex-a9
 endif
+
+TARGET_CPU_CORTEX_A53 := true
+
 NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
 TARGET_NO_BOOTLOADER := false
 TARGET_NO_KERNEL := false
@@ -77,6 +80,9 @@ TARGET_LDPRELOAD := libNimsWrap.so
 #Add NON-HLOS files for ota upgrade
 ADD_RADIO_FILES := true
 TARGET_RECOVERY_UPDATER_LIBS := librecovery_updater_msm
+
+# Add support for AR8151 ALX ethernet driver
+BOARD_HAS_ATH_ETH_ALX := true
 
 # Force camera module to be compiled only in 32-bit mode on 64-bit systems
 # Once camera module can run in the native mode of the system (either
