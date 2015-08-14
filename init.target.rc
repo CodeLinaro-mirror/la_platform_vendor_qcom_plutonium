@@ -58,7 +58,7 @@ on post-fs-data
     mkdir /persist/data/sfs 0700 system system
     mkdir /persist/data/tz 0700 system system
     mkdir /data/usf 0700 system system
-    mkdir /data/misc/dts 0770 media audio
+    mkdir /data/misc/dts 0771 media audio
 
 on boot
     start rmt_storage
@@ -284,13 +284,32 @@ service energy-awareness /system/bin/energy-awareness
     group system
     oneshot
 
-service dts_configurator /system/bin/dts_configurator
-    class main
-    user system
-    group system
-    oneshot
-
 service fidodaemon /system/vendor/bin/fidodaemon
     class late_start
     user system
     group system
+
+service dts_configurator /system/bin/dts_configurator
+    class late_start
+    user system
+    group system media audio
+    oneshot
+
+service dtseagleservice /system/bin/dts_eagle_service
+    class late_start
+    user system
+    group audio media
+    disabled
+
+on property:init.svc.dts_configurator=stopped
+    start dtseagleservice
+
+service dhcpcd_eth0 /system/bin/dhcpcd -ABKLG
+    class late_start
+    disabled
+    oneshot
+
+service iprenew_eth0 /system/bin/dhcpcd -n
+    class late_start
+    disabled
+    oneshot
