@@ -130,7 +130,7 @@ on property:sys.shutdown.requested=*
 #   group system
 #   disabled
 #
-service thermal-engine /system/bin/thermal-engine
+service thermal-engine /system/vendor/bin/thermal-engine
    class main
    user root
    group root
@@ -240,7 +240,7 @@ service imscmservice /system/bin/imscmservice
    user system
    group radio net_raw diag qcom_diag log
 
-service ppd /system/bin/mm-pp-daemon
+service ppd /system/vendor/bin/mm-pp-daemon
     class late_start
     user system
     socket pps stream 0660 system system
