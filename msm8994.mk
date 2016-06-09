@@ -12,7 +12,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 ifneq ($(TARGET_USES_AOSP),true)
-TARGET_USES_QCA_NFC := true
 TARGET_USES_QCOM_BSP := true
 endif
 TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
@@ -110,54 +109,6 @@ PRODUCT_PACKAGES += \
     AntHalService \
     libantradio \
     antradio_app
-
-ifeq ($(TARGET_USES_QCA_NFC),true)
-NFC_D := true
-
-ifeq ($(NFC_D), true)
-    PRODUCT_PACKAGES += \
-        libqnfc-nci \
-        libqnfc_nci_jni \
-        nfc_nci.msm8994 \
-        QNfc \
-        Tag \
-        GsmaNfcService \
-        com.gsma.services.nfc \
-        com.gsma.services.utils \
-        com.gsma.services.nfc.xml \
-        com.android.nfc_extras \
-        com.android.qcom.nfc_extras \
-        com.android.qcom.nfc_extras.xml \
-        com.android.nfc.helper \
-        SmartcardService \
-        org.simalliance.openmobileapi \
-        org.simalliance.openmobileapi.xml \
-        com.vzw.nfc\
-        com.vzw.nfc.xml\
-        libassd
-else
-    PRODUCT_PACKAGES += \
-    libnfc-nci \
-    libnfc_nci_jni \
-    nfc_nci.msm8994 \
-    NfcNci \
-    Tag \
-    com.android.nfc_extras
-endif
-
-# file that declares the MIFARE NFC constant
-# Commands to migrate prefs from com.android.nfc3 to com.android.nfc
-# NFC access control + feature files + configuration
-PRODUCT_COPY_FILES += \
-        packages/apps/Nfc/migrate_nfc.txt:system/etc/updatecmds/migrate_nfc.txt \
-        frameworks/native/data/etc/com.nxp.mifare.xml:system/etc/permissions/com.nxp.mifare.xml \
-        frameworks/native/data/etc/com.android.nfc_extras.xml:system/etc/permissions/com.android.nfc_extras.xml \
-        frameworks/native/data/etc/android.hardware.nfc.xml:system/etc/permissions/android.hardware.nfc.xml \
-        frameworks/native/data/etc/android.hardware.nfc.hce.xml:system/etc/permissions/android.hardware.nfc.hce.xml
-
-# SmartcardService, SIM1,SIM2,eSE1 not including eSE2,SD1 as default
-ADDITIONAL_BUILD_PROPERTIES += persist.nfc.smartcard.config=SIM1,SIM2,eSE1
-endif # TARGET_USES_QCA_NFC
 
 PRODUCT_SUPPORTS_VERITY := true
 PRODUCT_SYSTEM_VERITY_PARTITION := /dev/block/bootdevice/by-name/system
